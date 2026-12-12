@@ -16,13 +16,6 @@ export default defineConfig({
   // (CSS inlined), and links are prefetched as they scroll into view.
   build: { inlineStylesheets: 'always' },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
-  // Mermaid ships one large chunk (~660KB). It only loads on pages that
-  // render a <Mermaid /> diagram.
-  vite: {
-    build: {
-      chunkSizeWarningLimit: 700,
-    },
-  },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],

@@ -1,45 +1,44 @@
 ---
+/**
+ * Renders a Mermaid diagram to inline SVG at build time (no client JS).
+ * Colors are the site's CSS variables, so the diagram follows the theme.
+ */
+import { renderMermaidSVG } from 'beautiful-mermaid';
+
 interface Props {
   diagram: string;
 }
 
-const { diagram } = Astro.props;
+const svg = renderMermaidSVG(Astro.props.diagram, {
+  bg: 'var(--color-bg-secondary)',
+  fg: 'var(--color-text)',
+  line: 'var(--color-border-strong)',
+  accent: 'var(--color-text-muted)',
+  border: 'var(--color-border-strong)',
+  transparent: true,
+  padding: 24,
+})
+  // The renderer links Inter from Google Fonts; use the site's UI font.
+  .replace(/^\s*@import url\([^)]*\);\n/m, '')
+  .replace(/text \{ font-family:[^}]*\}/, 'text { font-family: var(--font-sans); }');
 ---
 
-<pre class="mermaid">{diagram}</pre>
-
-<script>
-  // Bundled only into pages that render this component.
-  import mermaid from 'mermaid';
-
-  const { theme } = document.documentElement.dataset;
-  const dark =
-    theme === 'dark' ||
-    (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-
-  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
-  mermaid.run();
-</script>
+<figure class="mermaid" set:html={svg} />
 
 <style>
   .mermaid {
     margin: 1.5em 0;
     padding: 0.75rem 1rem;
-    text-align: center;
     background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: 6px;
     overflow-x: auto;
-  }
-
-  /* Hide the diagram source until Mermaid has replaced it with an SVG */
-  .mermaid:not([data-processed]) {
-    visibility: hidden;
   }
 
   .mermaid :global(svg) {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
+    margin-inline: auto;
   }
 </style>

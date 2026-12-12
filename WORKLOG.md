@@ -15,6 +15,7 @@
 - [x] Fix swapped Older/Newer post links, tag hover style, missing `ExternalLinkIcon` import on project pages, broken mobile table layout, anchors hidden under the header
 - [x] `twitter:card`: `summary` when there is no og:image
 - [x] Redesign: warm paper + rust accent palette, self-hosted Source Serif 4, serif headings, monospace labels, hairline-separated post/project rows instead of cards
+- [x] Render Mermaid diagrams at build time as inline SVG (drops the ~1MB client bundle; diagrams follow the theme)
 
 ## Remaining
 
@@ -24,5 +25,4 @@
 - [ ] Newsletter signup
 - [ ] Related posts by tags
 - [ ] Full-text search (search filters title/description/tags only, not body)
-- [ ] Render Mermaid diagrams at build time (the ~660KB client bundle is the heaviest thing on the site)
 - [ ] RSS: include post content (feed readers see only description)

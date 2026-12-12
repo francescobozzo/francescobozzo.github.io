@@ -45,7 +45,7 @@ Personal website built with Astro 7. Static site, hosted on GitHub Pages.
 
 10. **Navigation**: Plain multi-page site, no client router. Links are prefetched when they enter the viewport (`prefetch` in `astro.config.mjs`). Scripts run once per page load: no `astro:*` events, no init guards, and the browser handles scroll restoration.
 
-11. **JavaScript**: Keep it tiny and inline (`<script is:inline>` next to the markup it drives). Prefer CSS (e.g. the reading progress bar is a scroll-driven animation). Mermaid is the only bundled script and only loads on pages that use `<Mermaid />`.
+11. **JavaScript**: Keep it tiny and inline (`<script is:inline>` next to the markup it drives). Prefer CSS (e.g. the reading progress bar is a scroll-driven animation). `<Mermaid />` renders diagrams to inline SVG at build time (beautiful-mermaid), themed with the site's CSS vars - no client JS.
 
 ## File Conventions
 
