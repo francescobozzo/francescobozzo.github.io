@@ -7,7 +7,7 @@ Personal website built with [Astro](https://astro.build).
 - **Blog** with markdown posts, RSS feed, tags, and search
 - **LaTeX math** via KaTeX (`$inline$` and `$$block$$`)
 - **Dark mode** (system preference + manual toggle, persisted)
-- **Fast** - each page is one HTML response with inlined CSS; links are prefetched as they scroll into view
+- **Fast** - each page is one HTML response with inlined CSS; links are prefetched as they scroll into view and prerendered on hover (Chromium); diagrams and images are rendered at build time
 - **Lightweight** - a few lines of inline JS (theme toggle, search filter, back-to-top), Tufte-inspired typography
 - **Responsive** - same header on every screen size
 - **GitHub Pages** deployment via GitHub Actions

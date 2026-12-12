@@ -16,12 +16,19 @@
 - [x] `twitter:card`: `summary` when there is no og:image
 - [x] Redesign: warm paper + rust accent palette, self-hosted Source Serif 4, serif headings, monospace labels, hairline-separated post/project rows instead of cards
 - [x] Render Mermaid diagrams at build time as inline SVG (drops the ~1MB client bundle; diagrams follow the theme)
+- [x] Speed: trimmed font weight axes + metric-matched fallback face, speculation-rules prerender, cross-page view transitions, KaTeX CSS only where math is rendered, optimized hero images (`astro:assets`)
+- [x] SEO: default social card (`/og.png`), Person/BlogPosting JSON-LD, sitemap `lastmod`, theme-color, apple-touch-icon
+- [x] Accessible scrolling tables (wrapper div instead of `display: block` on `<table>`)
+- [x] RSS includes full post content
+- [x] Deploy caches the resume PDF (Nix only runs when the resume changes)
 
 ## Remaining
 
 - [ ] Sidenotes (Tufte-style, CSS-only)
+- [ ] Real blog posts (the only post is the feature demo)
 - [ ] Analytics (privacy-friendly, e.g., Umami)
-- [ ] OG images per post
+- [ ] OG images per post (posts without a heroImage share the site card)
 - [ ] Newsletter signup
 - [ ] Related posts by tags
 - [ ] Full-text search (search filters title/description/tags only, not body)
+- [ ] Long-lived caching + Brotli: GitHub Pages fixes `cache-control: max-age=600` and gzip; needs a different host (e.g. Cloudflare Pages)
