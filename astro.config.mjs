@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { remarkMathFlag } from './src/lib/markdown.mjs';
 
 export default defineConfig({
   integrations: [mdx(), sitemap()],
@@ -18,7 +19,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkMathFlag],
       rehypePlugins: [rehypeKatex],
     }),
     shikiConfig: {

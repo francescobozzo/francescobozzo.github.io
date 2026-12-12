@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 
 const { post, newer, older } = Astro.props;
 const { title, description, pubDate, updatedDate, tags, heroImage } = post.data;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -40,7 +40,7 @@ const jsonLd = JSON.stringify({
   description={description}
   ogImage={heroImage?.url}
   ogType="article"
-  math={post.body?.includes('$')}
+  math={remarkPluginFrontmatter.math}
 >
   <script type="application/ld+json" slot="head" set:html={jsonLd} />
 

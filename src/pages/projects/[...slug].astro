@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { title, description, tags, repoUrl, demoUrl, imageUrl } = project.data;
-const { Content } = await render(project);
+const { Content, remarkPluginFrontmatter } = await render(project);
 ---
 
 <BaseLayout
@@ -21,7 +21,7 @@ const { Content } = await render(project);
   description={description}
   ogImage={imageUrl}
   ogType="article"
-  math={project.body?.includes('$')}
+  math={remarkPluginFrontmatter.math}
 >
   <article>
     <header class="page-header project-header">

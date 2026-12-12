@@ -41,7 +41,7 @@ Personal website built with Astro 7. Static site, hosted on GitHub Pages.
 
 8. **Dark mode**: Toggle in Header with three states (`auto` / `light` / `dark`), stored in `localStorage.theme` (default `auto`) and mirrored on `<html data-theme>`, which only sets `color-scheme`. `auto` follows `prefers-color-scheme` with no JS. Applied pre-paint by the inline script in BaseLayout's `<head>`.
 
-9. **Math**: KaTeX via remark-math + rehype-katex. Inline `$...$`, block `$$...$$`. KaTeX CSS is self-hosted and loaded only on pages whose body contains `$` (`math` prop on BaseLayout). `overrides.katex` in `package.json` keeps one KaTeX version for renderer and stylesheet - their class names must match.
+9. **Math**: KaTeX via remark-math + rehype-katex. Inline `$...$`, block `$$...$$`. KaTeX CSS is self-hosted and loaded only on pages that render math (`remarkMathFlag` in `src/lib/markdown.mjs` sets `math` in the rendered frontmatter, passed to BaseLayout's `math` prop). `overrides.katex` in `package.json` keeps one KaTeX version for renderer and stylesheet - their class names must match.
 
 10. **Navigation**: Plain multi-page site, no client router. Links are prefetched when they enter the viewport (`prefetch` in `astro.config.mjs`). Chromium also prerenders a page when its link is hovered (speculation rules in BaseLayout), and pages cross-fade via `@view-transition` in `global.css`. Scripts run once per page load: no `astro:*` events, no init guards, and the browser handles scroll restoration.
 

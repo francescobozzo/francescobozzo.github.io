@@ -11,7 +11,7 @@ interface Props {
   /** Absolute URL or root-relative path used for og:image / twitter:image */
   ogImage?: string;
   ogType?: 'website' | 'article';
-  /** Load the KaTeX stylesheet (only pages that actually render math) */
+  /** Load the KaTeX stylesheet. Posts pass the `math` flag set by remarkMathFlag. */
   math?: boolean;
 }
 
