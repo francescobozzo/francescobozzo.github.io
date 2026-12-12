@@ -19,3 +19,25 @@ export function remarkMathFlag() {
     file.data.astro.frontmatter.math = math;
   };
 }
+
+/**
+ * Wraps every table in <div class="table-wrap" tabindex="0"> so wide tables
+ * scroll sideways while the <table> keeps its semantics for screen readers.
+ */
+export function rehypeTableWrap() {
+  const wrap = (node) => {
+    node.children = node.children?.map((child) => {
+      if (child.type !== 'element' || child.tagName !== 'table') {
+        wrap(child);
+        return child;
+      }
+      return {
+        type: 'element',
+        tagName: 'div',
+        properties: { className: ['table-wrap'], tabIndex: 0, role: 'region', ariaLabel: 'Table' },
+        children: [child],
+      };
+    });
+  };
+  return wrap;
+}

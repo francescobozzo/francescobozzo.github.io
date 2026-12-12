@@ -220,14 +220,15 @@ blockquote {
   font-style: italic;
 }
 
-/* Tables scroll sideways instead of overflowing the page */
-table {
-  display: block;
-  width: max-content;
-  max-width: 100%;
+/* Wide tables scroll sideways inside their wrapper (added by
+   rehypeTableWrap) instead of overflowing the page */
+.table-wrap {
   overflow-x: auto;
-  border-collapse: collapse;
   margin: 1.5em 0;
+}
+
+table {
+  border-collapse: collapse;
   font-size: 0.9em;
 }
 

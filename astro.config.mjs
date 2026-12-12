@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { remarkMathFlag } from './src/lib/markdown.mjs';
+import { remarkMathFlag, rehypeTableWrap } from './src/lib/markdown.mjs';
 
 export default defineConfig({
   integrations: [mdx(), sitemap()],
@@ -20,7 +20,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkMathFlag],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeTableWrap],
     }),
     shikiConfig: {
       themes: {
