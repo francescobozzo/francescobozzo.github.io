@@ -2,8 +2,8 @@
 /**
  * Cycles <html data-theme> through auto -> light -> dark and saves it in
  * localStorage.theme. The CSS does the rest: `color-scheme` picks the colors
- * and the attribute picks the icon. BaseLayout applies the saved value
- * before first paint.
+ * and the attribute picks the icon. BaseLayout defines setTheme() and
+ * applies the saved value before first paint.
  */
 ---
 
@@ -31,7 +31,7 @@
 
     label();
     button.addEventListener('click', () => {
-      root.dataset.theme = modes[(modes.indexOf(root.dataset.theme) + 1) % 3];
+      setTheme(modes[(modes.indexOf(root.dataset.theme) + 1) % 3]);
       label();
       try { localStorage.theme = root.dataset.theme; } catch {}
     });
