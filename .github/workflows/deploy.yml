@@ -27,13 +27,25 @@ jobs:
           node-version: 24
           cache: npm
 
+      # The resume PDF only changes with its YAML (or the pinned rendercv),
+      # so most deploys restore it from cache and skip Nix entirely.
+      - name: Restore resume PDF
+        id: resume
+        uses: actions/cache@v6
+        with:
+          path: public/resume.pdf
+          key: resume-${{ hashFiles('resume/Francesco_Bozzo_CV.yaml', 'flake.lock', 'flake.nix') }}
+
       - name: Install Nix
+        if: steps.resume.outputs.cache-hit != 'true'
         uses: DeterminateSystems/nix-installer-action@v22
 
       - name: Install Magic Nix Cache
+        if: steps.resume.outputs.cache-hit != 'true'
         uses: DeterminateSystems/magic-nix-cache-action@v14
 
       - name: Build resume PDF
+        if: steps.resume.outputs.cache-hit != 'true'
         shell: 'nix develop -c bash -e {0}'
         run: |
           rendercv render resume/Francesco_Bozzo_CV.yaml
