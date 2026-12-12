@@ -4,14 +4,17 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
   loader: glob({ base: './src/blog', pattern: '**/[^_]*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    heroImage: z.object({ url: z.string(), alt: z.string() }).optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      tags: z.array(z.string()).default([]),
+      // `src` is a path relative to the post (e.g. ./cover.png); Astro
+      // resizes and re-encodes it at build time.
+      heroImage: z.object({ src: image(), alt: z.string() }).optional(),
+    }),
 });
 
 const projects = defineCollection({

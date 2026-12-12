@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tags from '../../components/Tags.astro';
 import { formatDate, getPosts, readingTime } from '../../lib/posts';
@@ -23,6 +24,9 @@ const { post, newer, older } = Astro.props;
 const { title, description, pubDate, updatedDate, tags, heroImage } = post.data;
 const { Content, remarkPluginFrontmatter } = await render(post);
 
+// Social cards want a plain JPEG at a known size
+const ogImage = heroImage && (await getImage({ src: heroImage.src, width: 1200, format: 'jpg' })).src;
+
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -38,7 +42,7 @@ const jsonLd = JSON.stringify({
 <BaseLayout
   title={`${title} - Francesco Bozzo`}
   description={description}
-  ogImage={heroImage?.url}
+  ogImage={ogImage}
   ogType="article"
   math={remarkPluginFrontmatter.math}
 >
@@ -64,7 +68,17 @@ const jsonLd = JSON.stringify({
       )}
     </header>
 
-    {heroImage && <img class="hero-image" src={heroImage.url} alt={heroImage.alt} />}
+    {heroImage && (
+      <Image
+        class="hero-image"
+        src={heroImage.src}
+        alt={heroImage.alt}
+        widths={[480, 688, 1376]}
+        sizes="(max-width: 46rem) calc(100vw - 2.25rem), 43rem"
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
 
     <div class="prose">
       <Content />
@@ -134,6 +148,7 @@ const jsonLd = JSON.stringify({
 
   .hero-image {
     width: 100%;
+    height: auto;
     margin-bottom: 2.5rem;
     border: 1px solid var(--color-border);
     border-radius: 6px;

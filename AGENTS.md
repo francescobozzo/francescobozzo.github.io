@@ -23,7 +23,7 @@ Personal website built with Astro 7. Static site, hosted on GitHub Pages.
    pubDate: date (required)
    updatedDate: date (optional)
    tags: string[] (default: [])
-   heroImage: { url, alt } (optional)
+   heroImage: { src, alt } (optional) — src is a path relative to the post (./cover.png), optimized by astro:assets
    ```
 
 6. **Projects in `src/projects/`**: Frontmatter schema:
