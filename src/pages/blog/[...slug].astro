@@ -34,7 +34,10 @@ const jsonLd = JSON.stringify({
   description,
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
-  author: { '@type': 'Person', name: 'Francesco Bozzo' },
+  author: { '@type': 'Person', name: 'Francesco Bozzo', url: Astro.site },
+  url: new URL(Astro.url.pathname, Astro.site),
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+  image: new URL(ogImage ?? '/og.png', Astro.site),
   keywords: tags,
 });
 ---

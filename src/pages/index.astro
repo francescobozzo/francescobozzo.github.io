@@ -4,9 +4,24 @@ import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Francesco Bozzo',
+  url: Astro.site,
+  jobTitle: 'Software Development Engineer',
+  worksFor: { '@type': 'Organization', name: 'Amazon' },
+  sameAs: ['https://github.com/francescobozzo', 'https://www.linkedin.com/in/francesco-bozzo-fb/'],
+});
 ---
 
-<BaseLayout title="Francesco Bozzo" description="Personal website of Francesco Bozzo">
+<BaseLayout
+  title="Francesco Bozzo"
+  description="Francesco Bozzo is a software engineer at Amazon writing about Nix, self-hosting and reverse engineering."
+>
+  <script type="application/ld+json" slot="head" set:html={jsonLd} />
+
   <section class="hero">
     <h1>Francesco Bozzo</h1>
     <p class="lede">

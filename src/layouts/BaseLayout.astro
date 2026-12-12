@@ -8,7 +8,7 @@ import BackToTop from '../components/BackToTop.astro';
 interface Props {
   title: string;
   description?: string;
-  /** Absolute URL or root-relative path used for og:image / twitter:image */
+  /** Absolute URL or root-relative path for og:image. Defaults to the site card. */
   ogImage?: string;
   ogType?: 'website' | 'article';
   /** Load the KaTeX stylesheet. Posts pass the `math` flag set by remarkMathFlag. */
@@ -18,13 +18,13 @@ interface Props {
 const {
   title,
   description = 'Personal website of Francesco Bozzo',
-  ogImage,
+  ogImage = '/og.png',
   ogType = 'website',
   math = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImageUrl = ogImage && new URL(ogImage, Astro.site);
+const ogImageUrl = new URL(ogImage, Astro.site);
 ---
 
 <!doctype html>
@@ -50,8 +50,8 @@ const ogImageUrl = ogImage && new URL(ogImage, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Francesco Bozzo" />
-    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     {math && <link rel="stylesheet" href={katexCss} />}
     <!-- Chromium prerenders a same-site page as soon as its link is hovered,
