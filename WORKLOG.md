@@ -25,4 +25,3 @@
 - [ ] Newsletter signup
 - [ ] Related posts by tags
 - [ ] Full-text search (search filters title/description/tags only, not body)
-- [ ] RSS: include post content (feed readers see only description)
