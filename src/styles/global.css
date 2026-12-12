@@ -66,6 +66,17 @@
 [data-theme='light'] { color-scheme: light; }
 [data-theme='dark'] { color-scheme: dark; }
 
+/* Cross-fade between pages on navigation (no JS, same-origin only) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 0.15s;
+  }
+}
+
 /* ============================================
    Reset & base
    ============================================ */

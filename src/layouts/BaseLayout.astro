@@ -54,6 +54,11 @@ const ogImageUrl = ogImage && new URL(ogImage, Astro.site);
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
     {math && <link rel="stylesheet" href={katexCss} />}
+    <!-- Chromium prerenders a same-site page as soon as its link is hovered,
+         so the navigation is instant. Other browsers use Astro's prefetch. -->
+    <script is:inline type="speculationrules">
+      {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/rss.xml","/resume.pdf"]}}]},"eagerness":"moderate"}]}
+    </script>
     <slot name="head" />
   </head>
   <body>

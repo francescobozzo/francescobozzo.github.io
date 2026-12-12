@@ -43,7 +43,7 @@ Personal website built with Astro 7. Static site, hosted on GitHub Pages.
 
 9. **Math**: KaTeX via remark-math + rehype-katex. Inline `$...$`, block `$$...$$`. KaTeX CSS is self-hosted and loaded only on pages whose body contains `$` (`math` prop on BaseLayout). `overrides.katex` in `package.json` keeps one KaTeX version for renderer and stylesheet - their class names must match.
 
-10. **Navigation**: Plain multi-page site, no client router. Links are prefetched when they enter the viewport (`prefetch` in `astro.config.mjs`). Scripts run once per page load: no `astro:*` events, no init guards, and the browser handles scroll restoration.
+10. **Navigation**: Plain multi-page site, no client router. Links are prefetched when they enter the viewport (`prefetch` in `astro.config.mjs`). Chromium also prerenders a page when its link is hovered (speculation rules in BaseLayout), and pages cross-fade via `@view-transition` in `global.css`. Scripts run once per page load: no `astro:*` events, no init guards, and the browser handles scroll restoration.
 
 11. **JavaScript**: Keep it tiny and inline (`<script is:inline>` next to the markup it drives). Prefer CSS (e.g. the reading progress bar is a scroll-driven animation). `<Mermaid />` renders diagrams to inline SVG at build time (beautiful-mermaid), themed with the site's CSS vars - no client JS.
 
